@@ -1,0 +1,23 @@
+﻿<Window x:Class="DialogModal.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DialogModal" xmlns:Models="clr-namespace:DialogModal.Models"
+        mc:Ignorable="d"
+        IsEnabled="{Binding IsEnable}"
+        Title="{Binding Title}" Height="170" Width="320" Background="#FFE9EBEE" MinWidth="270" MinHeight="170" MaxHeight="280" MaxWidth="450">
+    <Window.DataContext>
+        <Models:SomeViewModel/>
+    </Window.DataContext>
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25*"/>
+            <RowDefinition Height="10*"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" Margin="5px 20px 5px 5px" Text="{Binding Data}" FontSize="24"  Foreground="#FF373737"   />
+        <Button Grid.Row="1" Margin="5px 5px 5px 5px" Content="{Binding ButtonText}" Command="{Binding GetDataCommand}" />
+        
+    </Grid>
+</Window>
